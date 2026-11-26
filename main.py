@@ -11,11 +11,13 @@ Python 3.13, standard library only, no network.
 import os
 from pathlib import Path
 
-LINE = (
-    "Diagnosis: you have acute people-pleasing disorder \u2014 you "
-    "apologized to your voicemail for talking too long, then left a "
-    "second message apologizing for the apology."
+FINDING = "Diagnosis: acute people-pleasing disorder"
+EVIDENCE = (
+    "you apologized to your voicemail for rambling, then left a "
+    "second message apologizing for the first"
 )
+PROGNOSIS = "Prognosis: you'll apologize for this diagnosis."
+LINE = f"{FINDING} \u2014 {EVIDENCE}. {PROGNOSIS}"
 
 MAX_CHARS = 200
 
@@ -34,7 +36,7 @@ def main() -> None:
     # Read back and verify what actually landed on disk, byte for byte.
     written = out_path.read_text(encoding="utf-8")
     assert written == text, "read-back mismatch: entry.txt differs from LINE"
-    assert len(written) == len(text) == 163, "read-back length mismatch"
+    assert len(written) == len(text), "read-back length mismatch"
     print(f"wrote {len(text)} chars to {out_path} (read-back verified)")
 
 
